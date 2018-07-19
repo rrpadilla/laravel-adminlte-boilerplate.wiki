@@ -173,7 +173,7 @@ class CategoryPolicy
 ```
   - Add the policy to the [AuthServiceProvider](https://github.com/rrpadilla/laravel-adminlte-boilerplate/blob/master/app/Providers/AuthServiceProvider.php)
 ```php
-/**
+    /**
      * The policy mappings for the application.
      *
      * @var array
