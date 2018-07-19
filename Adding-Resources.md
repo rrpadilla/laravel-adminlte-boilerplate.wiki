@@ -7,7 +7,7 @@ You will be able to create, read, update and delete records if you follow the st
 ```bash
 php artisan make:model Models/Category --migration
 ```
-  -- Category Model Class 
+  - Category Model Class 
 ```php
 <?php
 
@@ -39,7 +39,7 @@ class Category extends Model
     }
 }
 ```
-  -- CreateCategoriesTable Migration Class
+  - CreateCategoriesTable Migration Class
 ```php
 <?php
 
@@ -81,7 +81,7 @@ class CreateCategoriesTable extends Migration
 ```bash
 php artisan make:policy CategoryPolicy --model=Category
 ```
-  -- CategoryPolicy Policy Class
+  - CategoryPolicy Policy Class
 ```php
 <?php
 
