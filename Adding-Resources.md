@@ -1,7 +1,8 @@
 We are going to add **Categories** to the project. You will be able to create, read, update and delete records if you follow the steps below:
 
-* Model (**generate model and migration**)
+* Model
   - 
+  - **generate model and migration**
 ```bash
 php artisan make:model Models/Category --migration
 ```
@@ -71,8 +72,9 @@ class CreateCategoriesTable extends Migration
     }
 }
 ```
-* Policy (**generate a policy to authorize user actions**). [See documentation](https://laravel.com/docs/5.6/authorization#creating-policies)
+* Policy
   - 
+  - For more information about laravel **policies to authorize user actions** check the [laravel documentation](https://laravel.com/docs/5.6/authorization#creating-policies
 ```bash
 php artisan make:policy CategoryPolicy --model=Category
 ```
