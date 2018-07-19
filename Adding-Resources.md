@@ -176,7 +176,7 @@ class CategoryPolicy
 ```bash
 php artisan make:controller Admin/CategoriesController
 ```
-This boilerplate provides a **[ResourceController trait](https://github.com/rrpadilla/laravel-adminlte-boilerplate/blob/master/app/Traits/Controllers/ResourceController.php)** that will handle authorization and the typical "CRUD" routes. You just have to focus on the unique elements for every controller like:
+This boilerplate provides a **[ResourceController trait](https://github.com/rrpadilla/laravel-adminlte-boilerplate/blob/master/app/Traits/Controllers/ResourceController.php)** that will handle authorization and the typical "CRUD" routes. You just have to focus on the unique settings for every controller like:
 - $resourceAlias => **resource views path.**
 - $resourceRoutesAlias => **route prefix.**
 - $resourceModel => **what model to use to interact with the database.**
@@ -314,7 +314,7 @@ class CategoriesController extends Controller
     });
 ```
 * Views
-  - 
-```php
-hello
-```
+  - Because the powerfull **[ResourceController trait](https://github.com/rrpadilla/laravel-adminlte-boilerplate/blob/master/app/Traits/Controllers/ResourceController.php)** is reusing the [resources views](https://github.com/rrpadilla/laravel-adminlte-boilerplate/tree/master/resources/views/_resources) you only have to create the form and the table sub-views. Optionally you can create a sub-view "**_search**" when you want to filter by multiple fields. Create directory "**categories**" under "admin" directory and the following views:
+   -- form.blade.php 
+   -- table.blade.php
+   -- _search.blade.php (optional.)
