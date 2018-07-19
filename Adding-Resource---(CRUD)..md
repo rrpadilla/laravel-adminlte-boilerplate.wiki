@@ -176,8 +176,14 @@ class CategoryPolicy
 ```bash
 php artisan make:controller Admin/CategoriesController
 ```
-This boilerplate provides a **[ResourceController trait](https://github.com/rrpadilla/laravel-adminlte-boilerplate/blob/master/app/Traits/Controllers/ResourceController.php)** that will handle authorization and the typical "CRUD" routes. When you are creating your controller you have to define $resourceAlias, $resourceRoutesAlias, $resourceModel, $resourceTitle
-
+This boilerplate provides a **[ResourceController trait](https://github.com/rrpadilla/laravel-adminlte-boilerplate/blob/master/app/Traits/Controllers/ResourceController.php)** that will handle authorization and the typical "CRUD" routes. You just have to focus on the unique elements for every controller like:
+- $resourceAlias => **resource views path.**
+- $resourceRoutesAlias => **route prefix.**
+- $resourceModel => **what model to use to interact with the database.**
+- $resourceTitle => **title to show when listing, editing and creating.**
+- resourceStoreValidationData => **function to validate values when creating the record**
+- resourceUpdateValidationData($record) => **function to validate values when updating the record.**
+- getSearchRecords(Request $request, $perPage = 15, $search = null) => **function to filter and list records.**
 
 ```php
 <?php
