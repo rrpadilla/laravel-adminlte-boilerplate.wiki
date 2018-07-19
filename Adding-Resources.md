@@ -81,7 +81,7 @@ php artisan make:policy CategoryPolicy --model=Category
 
 namespace App\Policies;
 
-use App\Models\User;
+use App\User;
 use App\Models\Category;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
@@ -104,7 +104,7 @@ class CategoryPolicy
     /**
      * Determine whether the user can manage records.
      *
-     * @param  \App\Models\User $user
+     * @param  \App\User $user
      * @return mixed
      */
     public function manage(User $user)
@@ -126,7 +126,7 @@ class CategoryPolicy
     /**
      * Determine whether the user can view the record.
      *
-     * @param  \App\Models\User  $user
+     * @param  \App\User  $user
      * @param  \App\Models\Category  $record
      * @return mixed
      */
@@ -138,7 +138,7 @@ class CategoryPolicy
     /**
      * Determine whether the user can create records.
      *
-     * @param  \App\Models\User  $user
+     * @param  \App\User  $user
      * @return mixed
      */
     public function create(User $user)
@@ -149,7 +149,7 @@ class CategoryPolicy
     /**
      * Determine whether the user can update the record.
      *
-     * @param  \App\Models\User  $user
+     * @param  \App\User  $user
      * @param  \App\Models\Category  $record
      * @return mixed
      */
@@ -161,7 +161,7 @@ class CategoryPolicy
     /**
      * Determine whether the user can delete the record.
      *
-     * @param  \App\Models\User  $user
+     * @param  \App\User  $user
      * @param  \App\Models\Category  $record
      * @return mixed
      */
@@ -171,6 +171,19 @@ class CategoryPolicy
     }
 }
 ```
+  - Add the policy to the [AuthServiceProvider](https://github.com/rrpadilla/laravel-adminlte-boilerplate/blob/master/app/Providers/AuthServiceProvider.php)
+```php
+/**
+     * The policy mappings for the application.
+     *
+     * @var array
+     */
+    protected $policies = [
+        \App\User::class => \App\Policies\UserPolicy::class,
+        \App\Models\Category::class => \App\Policies\CategoryPolicy::class,
+    ];
+```
+
 * Controller
   - 
 ```bash
@@ -191,7 +204,6 @@ This boilerplate provides a **[ResourceController trait](https://github.com/rrpa
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Category;
-use App\Models\Publication;
 use App\Traits\Controllers\ResourceController;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -314,11 +326,11 @@ class CategoriesController extends Controller
     });
 ```
 * Views
-  - Because the powerfull **[ResourceController trait](https://github.com/rrpadilla/laravel-adminlte-boilerplate/blob/master/app/Traits/Controllers/ResourceController.php)** is reusing the [resources views](https://github.com/rrpadilla/laravel-adminlte-boilerplate/tree/master/resources/views/_resources) you only have to create the form and the table sub-views. Optionally you can create a sub-view "**_search**" when you want to filter by multiple fields. Create directory "**categories**" under "admin" directory and the following views:
-     * form.blade.php (you do not have to include <form> tag, only the fields)
+  - 
+  - Because the powerfull **[ResourceController trait](https://github.com/rrpadilla/laravel-adminlte-boilerplate/blob/master/app/Traits/Controllers/ResourceController.php)** is reusing the [resources views](https://github.com/rrpadilla/laravel-adminlte-boilerplate/tree/master/resources/views/_resources) you only have to create the form and the table sub-views. Optionally you can create a sub-view "**_search**" when you want to filter by multiple fields. Create "**categories**" directory under "**admin**" directory and the following views:
+     * form.blade.php (you do not have to include **form** tag, only the fields)
      * table.blade.php
      * _search.blade.php (optional.)
-  -  
 ```php
 /* form.blade.php */
 <div class="col-md-12">
@@ -459,3 +471,34 @@ class CategoriesController extends Controller
     <!-- END Search -->
 </div>
 ```
+* Menu
+  - 
+  - Now is time to add the new resource to the [layouts.partials.backend.sidebar-menu](https://github.com/rrpadilla/laravel-adminlte-boilerplate/blob/master/resources/views/layouts/partials/backend/sidebar-menu.blade.php)
+```php
+<!-- sidebar menu: : style can be found in sidebar.less -->
+<ul class="sidebar-menu" data-widget="tree">
+    <li class="header">MAIN NAVIGATION</li>
+    <li class="{{ \App\Utils::checkRoute(['dashboard::index', 'admin::index']) ? 'active': '' }}">
+        <a href="{{ route('dashboard::index') }}">
+            <i class="fa fa-dashboard"></i> <span>Dashboard</span>
+        </a>
+    </li>
+    @if (Auth::user()->can('manage', \App\User::class))
+        <li class="{{ \App\Utils::checkRoute(['admin::users.index', 'admin::users.create']) ? 'active': '' }}">
+            <a href="{{ route('admin::users.index') }}">
+                <i class="fa fa-user-secret"></i> <span>Users</span>
+            </a>
+        </li>
+    @endif
+
+    @if (Auth::user()->can('manage', \App\Models\Category::class))
+        <li class="{{ \App\Utils::checkRoute(['admin::categories.index', 'admin::categories.create']) ? 'active': '' }}">
+            <a href="{{ route('admin::categories.index') }}">
+                <i class="fa fa-tags"></i> <span>Categories</span>
+            </a>
+        </li>
+    @endif
+
+</ul>
+```
+  
