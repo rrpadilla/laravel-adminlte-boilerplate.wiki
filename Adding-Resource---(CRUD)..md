@@ -26,6 +26,49 @@ class Category extends Model
     protected $fillable = [
         'name', 'url',
     ];
+
+    /**
+     * @return mixed
+     */
+    public function getRecordTitle()
+    {
+        return $this->name;
+    }
+}
+```
+```php
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateCategoriesTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('categories', function (Blueprint $table) {
+            $table->increments('id');
+            $table->string('name');
+            $table->text('url');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('categories');
+    }
 }
 ```
 * Policy (**generate a policy to authorize user actions**). [See documentation](https://laravel.com/docs/5.6/authorization#creating-policies)
@@ -133,6 +176,9 @@ class CategoryPolicy
 ```bash
 php artisan make:controller Admin/CategoriesController
 ```
+This boilerplate provides a **[ResourceController trait](https://github.com/rrpadilla/laravel-adminlte-boilerplate/blob/master/app/Traits/Controllers/ResourceController.php)** that will handle authorization and the typical "CRUD" routes. When you are creating your controller you have to define $resourceAlias, $resourceRoutesAlias, $resourceModel, $resourceTitle
+
+
 ```php
 <?php
 
