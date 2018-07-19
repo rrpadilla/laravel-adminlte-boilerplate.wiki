@@ -1,4 +1,5 @@
-We are going to add **Categories** to the project. You will be able to create, read, update and delete records if you follow the steps below:
+For example, we are going to add **Categories** resource to the project. 
+You will be able to create, read, update and delete records if you follow the steps below:
 
 * Model
   - 
