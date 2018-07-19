@@ -315,6 +315,147 @@ class CategoriesController extends Controller
 ```
 * Views
   - Because the powerfull **[ResourceController trait](https://github.com/rrpadilla/laravel-adminlte-boilerplate/blob/master/app/Traits/Controllers/ResourceController.php)** is reusing the [resources views](https://github.com/rrpadilla/laravel-adminlte-boilerplate/tree/master/resources/views/_resources) you only have to create the form and the table sub-views. Optionally you can create a sub-view "**_search**" when you want to filter by multiple fields. Create directory "**categories**" under "admin" directory and the following views:
-   -- form.blade.php 
-   -- table.blade.php
-   -- _search.blade.php (optional.)
+     * form.blade.php (you do not have to include <form> tag, only the fields)
+     * table.blade.php
+     * _search.blade.php (optional.)
+  -  
+```php
+/* form.blade.php */
+<div class="col-md-12">
+    <div class="form-group margin-b-5 margin-t-5{{ $errors->has('name') ? ' has-error' : '' }}">
+        <label for="name">Name *</label>
+        <input type="text" class="form-control" name="name" placeholder="Name" value="{{ old('name', $record->name) }}" required>
+
+        @if ($errors->has('name'))
+            <span class="help-block">
+                <strong>{{ $errors->first('name') }}</strong>
+            </span>
+        @endif
+    </div>
+    <!-- /.form-group -->
+</div>
+<!-- /.col-md-12 -->
+
+<div class="col-md-12">
+    <div class="form-group margin-b-5 margin-t-5{{ $errors->has('url') ? ' has-error' : '' }}">
+        <label for="url">URL *</label>
+        <input type="text" class="form-control" name="url" placeholder="URL" value="{{ old('url', $record->url) }}" required>
+
+        @if ($errors->has('url'))
+            <span class="help-block">
+                <strong>{{ $errors->first('url') }}</strong>
+            </span>
+        @endif
+    </div>
+    <!-- /.form-group -->
+</div>
+<!-- /.col-md-12 -->
+```
+```php
+/* table.blade.php */
+<div class="table-responsive list-records">
+    <table class="table table-hover table-bordered">
+        <thead>
+            <th>#</th>
+            <th>ID</th>
+            <th>Name</th>
+            <th style="width: 100px;">Actions</th>
+        </thead>
+        <tbody>
+        @foreach ($records as $record)
+            <?php
+            $tableCounter++;
+            $editLink = route($resourceRoutesAlias.'.edit', $record->id);
+            $deleteLink = route($resourceRoutesAlias.'.destroy', $record->id);
+            $formId = 'formDeleteModel_'.$record->id;
+
+            $canUpdate = Auth::user()->can('update', $record);
+            $canDelete = Auth::user()->can('delete', $record);
+            ?>
+            <tr>
+                <td>{{ $tableCounter }}</td>
+                <td>
+                    @if ($canUpdate)
+                        <a href="{{ $editLink }}">{{ $record->id }}</a>
+                    @else {{ $record->id }} @endif
+                </td>
+                <td class="table-text">
+                    <a href="{{ $editLink }}">{{ $record->name }}</a>
+                </td>
+                <!-- we will also add show, edit, and delete buttons -->
+                <td>
+                    <div class="btn-group">
+                        @if ($canUpdate)
+                            <a href="{{ $editLink }}" class="btn btn-info btn-sm"><i class="fa fa-edit"></i></a>
+                        @endif
+                        @if ($canDelete)
+                            <a href="#" class="btn btn-danger btn-sm btnOpenerModalConfirmModelDelete"
+                               data-form-id="{{ $formId }}"><i class="fa fa-trash-o"></i></a>
+                        @endif
+                    </div>
+                    @if ($canDelete)
+                        <!-- Delete Record Form -->
+                        <form id="{{ $formId }}" action="{{ $deleteLink }}" method="POST"
+                              style="display: none;" class="hidden form-inline">
+                            {{ csrf_field() }}
+                            {{ method_field('DELETE') }}
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    @endif
+                </td>
+            </tr>
+        @endforeach
+        </tbody>
+    </table>
+</div>
+```
+```php
+/* _search.blade.php */
+<div class="box-body padding">
+    <!-- Search -->
+    <div class="box-tools">
+        <form id="form-advanced-search" class="form" role="form" method="GET" action="{{ $_listLink }}">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group margin-b-5 margin-t-5">
+                        <label for="search">Name</label>
+                        <input type="text" name="search" class="form-control" value="{{ $search }}" placeholder="Name">
+                    </div>
+                    <!-- /.form-group -->
+                </div>
+                <!-- /.col-md-3 -->
+            </div>
+
+            <hr class="margin-b-5 margin-t-5">
+
+            <div class="row">
+                <div class="col-md-3 col-lg-2">
+                    <div class="form-group margin-b-5 margin-t-5">
+                        <label for="per_page">Show</label>
+                        <select name="per_page" class="form-control select2" data-placeholder="Show" data-allow-clear="true" style="width: 100%;">
+                            <option value="" @if ($perPage == '') selected @endif></option>
+                            <option value="15" @if ($perPage == 15) selected @endif>15</option>
+                            <option value="25" @if ($perPage == 25) selected @endif>25</option>
+                            <option value="50" @if ($perPage == 50) selected @endif>50</option>
+                            <option value="100" @if ($perPage == 100) selected @endif>100</option>
+                        </select>
+                    </div>
+                    <!-- /.form-group -->
+                </div>
+                <!-- /.col-md-2 -->
+
+                <div class="col-md-6 col-md-offset-3 col-lg-4 col-lg-offset-4 text-center">
+                    <div class="form-group margin-b-5 margin-t-5" style="margin-top: 20px;">
+                        <button type="submit" class="btn btn-primary margin-r-5 margin-l-5"><i class="fa fa-search"></i> Search</button>
+                        <a href="{{ $_listLink }}" class="btn btn-warning margin-r-5 margin-l-5"><i class="fa fa-eraser"></i> Reset</a>
+                    </div>
+                </div>
+                <!-- /.col-md-4 -->
+            </div>
+
+            <hr class="margin-b-5 margin-t-5">
+        </form>
+    </div>
+    <!-- END Search -->
+</div>
+```
